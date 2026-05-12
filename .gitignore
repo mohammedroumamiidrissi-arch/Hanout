@@ -1,0 +1,54 @@
+/.phpunit.cache
+/.phpunit.result.cache
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/logs/*.log
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/framework/testing/*
+!/storage/framework/cache/data/.gitignore
+!/storage/framework/sessions/.gitignore
+!/storage/framework/views/.gitignore
+!/storage/framework/testing/.gitignore
+
+# User-uploaded media (regenerated per environment)
+/storage/app/public/products/*
+/storage/app/public/categories/*
+/storage/app/public/offers/*
+!/storage/app/public/products/.gitkeep
+!/storage/app/public/categories/.gitkeep
+!/storage/app/public/offers/.gitkeep
+
+# Local databases (production uses MySQL/PG via env)
+/database/database.sqlite
+/database/database.sqlite-journal
+/database/*.sqlite-wal
+/database/*.sqlite-shm
+
+# Auto-generated bootstrap caches
+/bootstrap/cache/*.php
+!/bootstrap/cache/.gitignore
+
+/vendor
+.env
+.env.backup
+.env.production
+.env.local
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+
+# Editor / IDE
+/.fleet
+/.idea
+/.vscode
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
