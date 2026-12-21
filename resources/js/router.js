@@ -10,6 +10,7 @@ import Dashboard from './views/admin/Dashboard.vue';
 import CategoriesAdmin from './views/admin/Categories.vue';
 import ProductsAdmin from './views/admin/Products.vue';
 import OffersAdmin from './views/admin/Offers.vue';
+import SettingsAdmin from './views/admin/Settings.vue';
 
 const routes = [
     { path: '/', name: 'storefront', component: Storefront },
@@ -24,6 +25,7 @@ const routes = [
             { path: 'categories', name: 'admin-categories', component: CategoriesAdmin },
             { path: 'products', name: 'admin-products', component: ProductsAdmin },
             { path: 'offers', name: 'admin-offers', component: OffersAdmin },
+            { path: 'settings', name: 'admin-settings', component: SettingsAdmin },
         ],
     },
     // Block legacy /admin/* — redirect to storefront so scanners get nothing useful.

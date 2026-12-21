@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Facades\Storage;
 
 class Product extends Model
 {
@@ -42,7 +41,9 @@ class Product extends Model
             $val = $this->image;
             if (empty($val)) return null;
             if (preg_match('#^https?://#i', $val)) return $val;
-            return Storage::disk('public')->url($val);
+            // Root-relative so it resolves against whatever host/port the page
+            // is served from (localhost:8000, a LAN IP for phone testing, prod…).
+            return '/storage/' . ltrim($val, '/');
         });
     }
 

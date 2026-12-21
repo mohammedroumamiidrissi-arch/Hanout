@@ -16,7 +16,7 @@
     [dir="rtl"] .rtl-flip { transform: scaleX(-1); }
 
     *:focus-visible {
-        outline: 2px solid #16a34a;
+        outline: 2px solid #ff5a3c;
         outline-offset: 2px;
         border-radius: 4px;
     }
@@ -76,6 +76,35 @@
         100% { background-position: -200% 0; }
     }
     .animate-skeleton { animation: skeleton 1.5s ease-in-out infinite; }
+
+    /* ---- Sunset theme helpers ---- */
+    .bg-sunset {
+        background-image: linear-gradient(120deg, #ff5a3c 0%, #ff9f45 45%, #c44cff 100%);
+    }
+    .bg-sunset-soft {
+        background-image: linear-gradient(135deg, #fff1ed 0%, #fff7ed 50%, #faf4ff 100%);
+    }
+    .text-sunset {
+        background-image: linear-gradient(120deg, #ff5a3c 0%, #ff9f45 45%, #c44cff 100%);
+        background-size: 200% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    .animate-sunset {
+        background-size: 200% 200%;
+        animation: sunsetShift 9s ease infinite;
+    }
+    @keyframes sunsetShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    @keyframes blobFloat {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(20px, -24px) scale(1.08); }
+    }
+    .animate-blob { animation: blobFloat 12s ease-in-out infinite; }
 
     /* Hide scrollbar but keep scrolling functional */
     .scrollbar-hide {

@@ -31,7 +31,7 @@ function addToCart() {
 
 <template>
     <article
-        class="group relative bg-white rounded-2xl ring-1 ring-gray-100 overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 hover:ring-gray-200 flex flex-col"
+        class="group relative bg-white rounded-2xl ring-1 ring-gray-100 overflow-hidden transition-all hover:shadow-xl hover:shadow-brand-500/20 hover:-translate-y-1.5 hover:ring-brand-200 flex flex-col"
     >
         <!-- Image -->
         <div class="relative aspect-square bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden">
@@ -100,7 +100,7 @@ function addToCart() {
                     ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
                     : justAdded
                         ? 'bg-emerald-500 text-white scale-105'
-                        : 'bg-gray-900 hover:bg-brand-500 text-white shadow-sm hover:shadow-md'"
+                        : 'bg-gray-900 hover:bg-gradient-to-r from-brand-500 to-flame-500 text-white shadow-sm hover:shadow-md hover:shadow-brand-500/30'"
                 :disabled="outOfStock"
                 @click="addToCart"
             >

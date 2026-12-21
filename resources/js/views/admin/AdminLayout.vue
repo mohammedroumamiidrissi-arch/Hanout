@@ -3,13 +3,16 @@ import { ref, onMounted, onBeforeUnmount, computed } from 'vue';
 import { RouterView, RouterLink, useRouter } from 'vue-router';
 import { useAuthStore } from '../../stores/auth';
 import { useNotificationStore } from '../../stores/notifications';
+import { useOrdersStore } from '../../stores/orders';
 import NotificationBell from '../../components/admin/NotificationBell.vue';
+import OrdersSidebar from '../../components/admin/OrdersSidebar.vue';
 import LanguageSwitcher from '../../components/LanguageSwitcher.vue';
 import Icon from '../../components/Icon.vue';
 import { useT } from '../../composables/useT';
 
 const auth = useAuthStore();
 const notif = useNotificationStore();
+const orders = useOrdersStore();
 const router = useRouter();
 const { t, i18n } = useT();
 const sidebarOpen = ref(false);
@@ -19,6 +22,7 @@ const navItems = computed(() => [
     { name: 'admin-categories', label: t('nav.categories'), icon: 'tag' },
     { name: 'admin-products', label: t('nav.products'), icon: 'box' },
     { name: 'admin-offers', label: t('offers.title'), icon: 'sparkles' },
+    { name: 'admin-settings', label: t('nav.settings'), icon: 'settings' },
 ]);
 
 async function logout() {
@@ -26,8 +30,14 @@ async function logout() {
     router.push({ name: 'login' });
 }
 
-onMounted(() => notif.startPolling(60_000));
-onBeforeUnmount(() => notif.stopPolling());
+onMounted(() => {
+    notif.startPolling(60_000);
+    orders.startPolling(30_000);
+});
+onBeforeUnmount(() => {
+    notif.stopPolling();
+    orders.stopPolling();
+});
 </script>
 
 <template>
@@ -107,6 +117,31 @@ onBeforeUnmount(() => notif.stopPolling());
 
                     <div class="flex items-center gap-2">
                         <LanguageSwitcher variant="light" />
+
+                        <!-- Incoming orders -->
+                        <button
+                            type="button"
+                            class="btn-icon relative"
+                            :class="{ 'text-brand-600': orders.count > 0 }"
+                            :title="t('orders.incoming')"
+                            :aria-label="t('orders.incoming')"
+                            @click="orders.open()"
+                        >
+                            <Icon name="bag" :size="20" />
+                            <transition name="pop">
+                                <span
+                                    v-if="orders.count > 0"
+                                    class="absolute -top-0.5 -end-0.5 inline-flex items-center justify-center text-[10px] font-bold bg-brand-500 text-white rounded-full min-w-[18px] h-[18px] px-1 ring-2 ring-white"
+                                >{{ orders.count > 99 ? '99+' : orders.count }}</span>
+                            </transition>
+                            <span
+                                v-if="orders.count > 0"
+                                class="absolute top-1.5 end-1.5 inline-flex w-2.5 h-2.5"
+                            >
+                                <span class="absolute inline-flex w-full h-full rounded-full bg-brand-400/50 animate-ping"></span>
+                            </span>
+                        </button>
+
                         <NotificationBell />
                         <div class="hidden sm:flex items-center gap-2.5 ps-2 pe-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200/70 transition">
                             <div class="w-7 h-7 bg-gradient-to-br from-brand-500 to-emerald-700 rounded-full text-white flex items-center justify-center text-xs font-bold shadow-sm">
@@ -129,6 +164,9 @@ onBeforeUnmount(() => notif.stopPolling());
                 </RouterView>
             </main>
         </div>
+
+        <!-- Incoming orders slide-in panel -->
+        <OrdersSidebar />
     </div>
 </template>
 
@@ -139,4 +177,7 @@ onBeforeUnmount(() => notif.stopPolling());
 .page-enter-active, .page-leave-active { transition: all 0.2s ease; }
 .page-enter-from { opacity: 0; transform: translateY(6px); }
 .page-leave-to { opacity: 0; transform: translateY(-4px); }
+
+.pop-enter-active { transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.pop-enter-from { transform: scale(0); opacity: 0; }
 </style>

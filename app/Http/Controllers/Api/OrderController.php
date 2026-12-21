@@ -96,6 +96,7 @@ class OrderController extends Controller
             'items_count' => $count,
             'total' => round($total, 2),
             'source' => 'whatsapp',
+            'status' => Order::STATUS_PENDING,
             'ip' => $request->ip(),
         ]);
 

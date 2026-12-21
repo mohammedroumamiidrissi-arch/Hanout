@@ -2,8 +2,10 @@
 import { onMounted, watch } from 'vue';
 import { RouterLink } from 'vue-router';
 import { useCartStore } from '../stores/cart';
+import { useSettingsStore } from '../stores/settings';
 import StorefrontGrid from '../components/StorefrontGrid.vue';
 import CartSidebar from '../components/CartSidebar.vue';
+import StoreIntro from '../components/StoreIntro.vue';
 import LanguageSwitcher from '../components/LanguageSwitcher.vue';
 import Icon from '../components/Icon.vue';
 import { useT } from '../composables/useT';
@@ -11,6 +13,7 @@ import { setMeta } from '../composables/useMeta';
 import { ADMIN_LOGIN } from '../config';
 
 const cart = useCartStore();
+const settings = useSettingsStore();
 const { t, i18n } = useT();
 
 function applySeo() {
@@ -60,7 +63,10 @@ function applySeo() {
     });
 }
 
-onMounted(applySeo);
+onMounted(() => {
+    applySeo();
+    settings.fetch();
+});
 watch(() => i18n.locale, applySeo);
 
 function scrollToProducts() {
@@ -69,9 +75,12 @@ function scrollToProducts() {
 </script>
 
 <template>
-    <div class="min-h-screen flex flex-col bg-gray-50">
+    <div class="min-h-screen flex flex-col bg-cream">
+        <!-- Grand entrance animation (once per session) -->
+        <StoreIntro />
+
         <!-- Promo bar -->
-        <div class="bg-gradient-to-r from-emerald-700 via-brand-600 to-emerald-700 text-white text-xs sm:text-sm">
+        <div class="bg-sunset animate-sunset text-white text-xs sm:text-sm">
             <div class="max-w-6xl mx-auto px-4 py-1.5 flex items-center justify-center gap-2 flex-wrap">
                 <Icon name="whatsapp" :size="14" class="shrink-0" />
                 <span>{{ t('promo.text') }}</span>
@@ -82,7 +91,7 @@ function scrollToProducts() {
         <header class="bg-white/90 backdrop-blur border-b border-gray-100 sticky top-0 z-30">
             <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
                 <RouterLink to="/" class="flex items-center gap-2 group shrink-0">
-                    <div class="w-9 h-9 bg-gradient-to-br from-brand-500 to-emerald-700 rounded-xl flex items-center justify-center shadow-md shadow-brand-500/20 group-hover:scale-105 transition">
+                    <div class="w-9 h-9 bg-gradient-to-br from-brand-500 to-grape-500 rounded-xl flex items-center justify-center shadow-md shadow-brand-500/30 group-hover:scale-105 group-hover:rotate-3 transition">
                         <Icon name="storefront" :size="20" class="text-white" />
                     </div>
                     <div class="hidden sm:block">
@@ -121,9 +130,10 @@ function scrollToProducts() {
         </header>
 
         <!-- Hero -->
-        <section class="relative overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-emerald-50 border-b border-gray-100">
-            <div class="absolute -top-20 -right-20 w-72 h-72 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-20 -left-20 w-72 h-72 bg-emerald-400/10 rounded-full blur-3xl pointer-events-none"></div>
+        <section class="relative overflow-hidden bg-sunset-soft border-b border-brand-100">
+            <div class="absolute -top-24 -right-24 w-80 h-80 bg-brand-500/20 rounded-full blur-3xl pointer-events-none animate-blob"></div>
+            <div class="absolute top-10 left-1/3 w-72 h-72 bg-flame-400/20 rounded-full blur-3xl pointer-events-none animate-blob" style="animation-delay: -4s"></div>
+            <div class="absolute -bottom-24 -left-20 w-80 h-80 bg-grape-500/20 rounded-full blur-3xl pointer-events-none animate-blob" style="animation-delay: -8s"></div>
 
             <div class="relative max-w-6xl mx-auto px-4 py-10 md:py-14 grid md:grid-cols-2 gap-8 items-center">
                 <div>
@@ -133,7 +143,7 @@ function scrollToProducts() {
                     </span>
                     <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-gray-900 leading-tight">
                         {{ t('hero.title1') }}
-                        <span class="bg-gradient-to-r from-brand-500 to-emerald-700 bg-clip-text text-transparent">{{ t('hero.title2') }}</span>
+                        <span class="text-sunset animate-sunset">{{ t('hero.title2') }}</span>
                     </h2>
                     <p class="mt-3 text-gray-600 text-base md:text-lg max-w-md">
                         {{ t('hero.subtitle') }}
@@ -142,9 +152,9 @@ function scrollToProducts() {
                         <button
                             type="button"
                             @click="scrollToProducts"
-                            class="inline-flex items-center gap-2 bg-gray-900 hover:bg-gray-800 text-white font-semibold px-5 py-3 rounded-xl shadow-lg shadow-gray-900/20 transition"
+                            class="group inline-flex items-center gap-2 bg-sunset animate-sunset text-white font-semibold px-6 py-3 rounded-xl shadow-lg shadow-brand-500/40 hover:shadow-xl hover:shadow-brand-500/50 hover:-translate-y-0.5 transition"
                         >
-                            <Icon name="bag" :size="18" />
+                            <Icon name="bag" :size="18" class="group-hover:scale-110 transition" />
                             {{ t('hero.cta') }}
                         </button>
                         <div class="flex items-center gap-1.5 text-sm text-gray-600">
@@ -165,7 +175,7 @@ function scrollToProducts() {
                             </div>
                         </div>
                         <div class="flex items-start gap-2">
-                            <div class="w-9 h-9 rounded-lg bg-white shadow-sm ring-1 ring-gray-100 flex items-center justify-center text-amber-600 shrink-0">
+                            <div class="w-9 h-9 rounded-lg bg-white shadow-sm ring-1 ring-gray-100 flex items-center justify-center text-flame-600 shrink-0">
                                 <Icon name="trendUp" :size="18" />
                             </div>
                             <div class="leading-tight min-w-0">
@@ -174,7 +184,7 @@ function scrollToProducts() {
                             </div>
                         </div>
                         <div class="flex items-start gap-2">
-                            <div class="w-9 h-9 rounded-lg bg-white shadow-sm ring-1 ring-gray-100 flex items-center justify-center text-purple-600 shrink-0">
+                            <div class="w-9 h-9 rounded-lg bg-white shadow-sm ring-1 ring-gray-100 flex items-center justify-center text-grape-600 shrink-0">
                                 <Icon name="shield" :size="18" />
                             </div>
                             <div class="leading-tight min-w-0">
@@ -210,7 +220,7 @@ function scrollToProducts() {
                                 <span class="font-bold text-brand-700">28 {{ t('common.currency') }}</span>
                             </div>
                         </div>
-                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-gradient-to-br from-brand-500 to-emerald-700 rounded-full flex items-center justify-center shadow-2xl shadow-brand-500/40">
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-gradient-to-br from-brand-500 via-flame-500 to-grape-500 rounded-full flex items-center justify-center shadow-2xl shadow-brand-500/40">
                             <Icon name="whatsapp" :size="56" class="text-white" />
                         </div>
                     </div>
@@ -228,12 +238,39 @@ function scrollToProducts() {
             <div class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div class="md:col-span-2">
                     <div class="flex items-center gap-2 mb-3">
-                        <div class="w-9 h-9 bg-gradient-to-br from-brand-500 to-emerald-700 rounded-xl flex items-center justify-center">
+                        <div class="w-9 h-9 bg-gradient-to-br from-brand-500 to-grape-500 rounded-xl flex items-center justify-center">
                             <Icon name="storefront" :size="20" class="text-white" />
                         </div>
                         <span class="text-lg font-bold text-white">Hanout</span>
                     </div>
                     <p class="text-sm text-gray-400 max-w-md">{{ t('footer.tagline') }}</p>
+
+                    <!-- Social links (admin-managed) -->
+                    <div v-if="settings.facebook_url || settings.instagram_url" class="mt-5">
+                        <p class="text-white font-semibold text-sm uppercase tracking-wider mb-3">{{ t('footer.followUs') }}</p>
+                        <div class="flex items-center gap-2.5">
+                            <a
+                                v-if="settings.facebook_url"
+                                :href="settings.facebook_url"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="w-10 h-10 rounded-xl bg-white/5 hover:bg-[#1877F2] ring-1 ring-white/10 hover:ring-[#1877F2] flex items-center justify-center text-gray-300 hover:text-white transition hover:-translate-y-0.5"
+                                aria-label="Facebook"
+                            >
+                                <Icon name="facebook" :size="18" />
+                            </a>
+                            <a
+                                v-if="settings.instagram_url"
+                                :href="settings.instagram_url"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="w-10 h-10 rounded-xl bg-white/5 hover:bg-gradient-to-br hover:from-[#feda75] hover:via-[#d62976] hover:to-[#962fbf] ring-1 ring-white/10 hover:ring-transparent flex items-center justify-center text-gray-300 hover:text-white transition hover:-translate-y-0.5"
+                                aria-label="Instagram"
+                            >
+                                <Icon name="instagram" :size="18" />
+                            </a>
+                        </div>
+                    </div>
                 </div>
                 <div>
                     <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">{{ t('footer.hours') }}</h4>

@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class Category extends Model
@@ -32,7 +31,8 @@ class Category extends Model
             $val = $this->image;
             if (empty($val)) return null;
             if (preg_match('#^https?://#i', $val)) return $val;
-            return Storage::disk('public')->url($val);
+            // Root-relative so it resolves against whatever host/port serves the page.
+            return '/storage/' . ltrim($val, '/');
         });
     }
 
